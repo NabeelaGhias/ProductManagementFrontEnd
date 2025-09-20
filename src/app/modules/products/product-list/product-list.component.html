@@ -1,0 +1,180 @@
+<div class="product-list-container">
+  <!-- Modern Header -->
+  <div class="modern-header">
+    <div class="header-left">
+      <div class="header-icon">
+        <i class="pi pi-box"></i>
+      </div>
+      <div class="header-text">
+        <h1>Product Management</h1>
+        <p>Manage your product inventory with ease</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <p-button
+        label="Add Product"
+        icon="pi pi-plus"
+        (onClick)="addNewProduct()"
+        class="add-btn">
+      </p-button>
+    </div>
+  </div>
+
+  <!-- Enhanced Filters Section -->
+  <div class="filters-section">
+    <div class="filters-grid">
+      <div class="search-container">
+        <span class="p-input-icon-left">
+          <i class="pi pi-search"></i>
+          <input
+            type="text"
+            pInputText
+            [(ngModel)]="searchTerm"
+            (keyup.enter)="onSearch()"
+            placeholder="Search products..."
+            class="search-input"
+          />
+        </span>
+      </div>
+      
+      <div class="category-container">
+        <p-dropdown
+          [options]="categories"
+          [(ngModel)]="selectedCategory"
+          (onChange)="onCategoryChange()"
+          optionLabel="name"
+          optionValue="name"
+          placeholder="All Categories"
+          [showClear]="true"
+          class="category-dropdown">
+        </p-dropdown>
+      </div>
+      
+      <div class="filter-actions">
+        <p-button
+          label="Search"
+          icon="pi pi-search"
+          (onClick)="onSearch()"
+          class="search-btn">
+        </p-button>
+        <p-button
+          label="Clear"
+          icon="pi pi-times"
+          (onClick)="clearFilters()"
+          class="p-button-outlined clear-btn">
+        </p-button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Products Grid/Table -->
+  <div class="products-content">
+    <div *ngIf="isLoading" class="loading-container">
+      <app-loading></app-loading>
+    </div>
+
+    <!-- Products Grid View -->
+    <div *ngIf="!isLoading && products.length > 0" class="products-grid">
+      <div *ngFor="let product of products" class="product-card" (click)="viewProduct(product)">
+        <div class="product-image">
+          <img [src]="product.imageUrl || 'https://via.placeholder.com/300x200?text=Product'" 
+               [alt]="product.name" />
+          <div class="product-overlay">
+            <div class="overlay-actions">
+              <p-button
+                icon="pi pi-eye"
+                (onClick)="viewProduct(product); $event.stopPropagation()"
+                class="p-button-rounded p-button-text overlay-btn"
+                pTooltip="View Details">
+              </p-button>
+              <p-button
+                icon="pi pi-pencil"
+                (onClick)="editProduct(product); $event.stopPropagation()"
+                class="p-button-rounded p-button-text overlay-btn"
+                pTooltip="Edit Product">
+              </p-button>
+              <p-button
+                icon="pi pi-trash"
+                (onClick)="deleteProduct(product); $event.stopPropagation()"
+                class="p-button-rounded p-button-text p-button-danger overlay-btn"
+                pTooltip="Delete Product">
+              </p-button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="product-info">
+          <div class="product-header">
+            <h3 class="product-name">{{ product.name }}</h3>
+            <div class="product-badges">
+              <p-tag
+                [value]="product.isAvailable ? 'Available' : 'Unavailable'"
+                [severity]="product.isAvailable ? 'success' : 'danger'"
+                class="availability-tag">
+              </p-tag>
+            </div>
+          </div>
+          
+          <p class="product-description">{{ product.description || 'No description available' }}</p>
+          
+          <div class="product-details">
+            <div class="detail-item">
+              <span class="detail-label">SKU:</span>
+              <span class="detail-value">{{ product.sku }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Category:</span>
+              <span class="detail-value">{{ product.category || 'N/A' }}</span>
+            </div>
+          </div>
+          
+          <div class="product-footer">
+            <div class="price-section">
+              <span class="price">${{ product.price | number:'1.2-2' }}</span>
+            </div>
+            <div class="stock-section">
+              <p-tag
+                [value]="'Stock: ' + product.stockQuantity"
+                [severity]="getStockStatusSeverity(product.stockQuantity)"
+                class="stock-tag">
+              </p-tag>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="!isLoading && products.length === 0" class="empty-state">
+      <div class="empty-icon">
+        <i class="pi pi-box"></i>
+      </div>
+      <h3>No Products Found</h3>
+      <p>{{ searchTerm || selectedCategory ? 'Try adjusting your search criteria or add a new product.' : 'Get started by adding your first product.' }}</p>
+      <p-button
+        label="Add Your First Product"
+        icon="pi pi-plus"
+        (onClick)="addNewProduct()"
+        class="add-first-btn">
+      </p-button>
+    </div>
+
+    <!-- Pagination -->
+    <div *ngIf="!isLoading && products.length > 0" class="pagination-container">
+      <p-paginator
+        [rows]="pageSize"
+        [totalRecords]="totalRecords"
+        [rowsPerPageOptions]="pageSizeOptions"
+        (onPageChange)="onPageChange($event)"
+        [showCurrentPageReport]="true"
+        currentPageReportTemplate="Showing {first} to {last} of {totalRecords} products">
+      </p-paginator>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Messages -->
+<p-toast position="top-right"></p-toast>
+
+<!-- Confirmation Dialog -->
+<p-confirmDialog></p-confirmDialog>
