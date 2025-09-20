@@ -47,21 +47,9 @@ import { PrimengImportsModule } from '../../shared/primeng-imports/primeng-impor
             <span>Logout</span>
           </button>
           
-          <p-menu 
-            #userMenu 
-            [model]="userMenuItems" 
-            [popup]="true"
-            styleClass="user-menu">
-          </p-menu>
-          
-          <button 
-            class="user-avatar-btn"
-            (click)="userMenu.toggle($event)">
-            <div class="user-avatar">
-              {{ getUserInitials() }}
-            </div>
-            <i class="pi pi-chevron-down"></i>
-          </button>
+          <div class="user-avatar">
+            {{ getUserInitials() }}
+          </div>
         </div>
       </div>
     </nav>
@@ -182,49 +170,41 @@ import { PrimengImportsModule } from '../../shared/primeng-imports/primeng-impor
     .logout-btn {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
-      background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+      gap: 0.75rem;
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
       color: white;
       border: none;
-      padding: 0.75rem 1rem;
-      border-radius: 10px;
+      padding: 0.875rem 1.5rem;
+      border-radius: 12px;
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: 1rem;
       cursor: pointer;
       transition: all 0.3s ease;
-      box-shadow: 0 2px 8px rgba(231, 76, 60, 0.2);
+      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.25);
+      min-width: 120px;
+      justify-content: center;
+      height: 48px;
+      white-space: nowrap;
     }
 
     .logout-btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(231, 76, 60, 0.3);
-      background: linear-gradient(135deg, #c0392b 0%, #a93226 100%);
+      box-shadow: 0 6px 16px rgba(239, 68, 68, 0.35);
+      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+    }
+
+    .logout-btn:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
     }
 
     .logout-btn i {
-      font-size: 1rem;
-    }
-
-    .user-avatar-btn {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 0.5rem;
-      border-radius: 12px;
-      transition: all 0.3s ease;
-    }
-
-    .user-avatar-btn:hover {
-      background: rgba(102, 126, 234, 0.1);
-      transform: translateY(-1px);
+      font-size: 1.125rem;
     }
 
     .user-avatar {
-      width: 44px;
-      height: 44px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
       background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
       color: white;
@@ -232,18 +212,11 @@ import { PrimengImportsModule } from '../../shared/primeng-imports/primeng-impor
       align-items: center;
       justify-content: center;
       font-weight: 600;
-      font-size: 1rem;
-      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
-    }
-
-    .user-avatar-btn i {
-      color: #64748b;
-      font-size: 0.8rem;
-      transition: transform 0.3s ease;
-    }
-
-    .user-avatar-btn:hover i {
-      transform: rotate(180deg);
+      font-size: 1.125rem;
+      text-transform: uppercase;
+      border: 3px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.25);
+      transition: all 0.3s ease;
     }
 
     /* Responsive Design */
@@ -311,7 +284,6 @@ import { PrimengImportsModule } from '../../shared/primeng-imports/primeng-impor
 })
 export class HeaderComponent implements OnInit {
   currentUser: User | null = null;
-  userMenuItems: any[] = [];
 
   constructor(
     private authService: AuthService,
@@ -321,20 +293,7 @@ export class HeaderComponent implements OnInit {
   ngOnInit(): void {
     this.authService.currentUser$.subscribe(user => {
       this.currentUser = user;
-      this.setupUserMenu();
     });
-  }
-
-  private setupUserMenu(): void {
-    this.userMenuItems = [
-      {
-        label: 'Logout',
-        icon: 'pi pi-sign-out',
-        command: () => {
-          this.logout();
-        }
-      }
-    ];
   }
 
   logout(): void {

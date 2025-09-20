@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { CanActivate, Router } from '@angular/router';
+import { CanActivate, Router, ActivatedRouteSnapshot, RouterStateSnapshot } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 
 @Injectable({
@@ -12,11 +12,17 @@ export class AuthGuard implements CanActivate {
     private router: Router
   ) {}
 
-  canActivate(): boolean {
-    if (this.authService.isAuthenticated()) {
+  canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): boolean {
+    const isAuthenticated = this.authService.isAuthenticated();
+    
+    if (isAuthenticated) {
       return true;
     } else {
-      this.router.navigate(['/auth/login']);
+      // Store the attempted URL for redirecting after login
+      const returnUrl = state.url;
+      this.router.navigate(['/auth/login'], { 
+        queryParams: { returnUrl: returnUrl !== '/auth/login' ? returnUrl : null } 
+      });
       return false;
     }
   }

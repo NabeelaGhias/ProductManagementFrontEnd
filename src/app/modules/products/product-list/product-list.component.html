@@ -30,6 +30,7 @@
             type="text"
             pInputText
             [(ngModel)]="searchTerm"
+            (input)="onSearch()"
             (keyup.enter)="onSearch()"
             placeholder="Search products..."
             class="search-input"
@@ -50,20 +51,6 @@
         </p-dropdown>
       </div>
       
-      <div class="filter-actions">
-        <p-button
-          label="Search"
-          icon="pi pi-search"
-          (onClick)="onSearch()"
-          class="search-btn">
-        </p-button>
-        <p-button
-          label="Clear"
-          icon="pi pi-times"
-          (onClick)="clearFilters()"
-          class="p-button-outlined clear-btn">
-        </p-button>
-      </div>
     </div>
   </div>
 

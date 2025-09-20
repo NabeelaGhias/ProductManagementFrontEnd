@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
-import { Router, RouterModule } from '@angular/router';
+import { Router, RouterModule, ActivatedRoute } from '@angular/router';
 import { MessageService } from 'primeng/api';
 import { AuthService } from '../../../services/auth.service';
 import { PrimengImportsModule } from '../../../shared/primeng-imports/primeng-imports.module';
@@ -263,17 +263,22 @@ import { PrimengImportsModule } from '../../../shared/primeng-imports/primeng-im
 export class LoginComponent {
   loginForm: FormGroup;
   isLoading = false;
+  private returnUrl: string = '/products';
 
   constructor(
     private fb: FormBuilder,
     private authService: AuthService,
     private router: Router,
+    private route: ActivatedRoute,
     private messageService: MessageService
   ) {
     this.loginForm = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required, Validators.minLength(6)]]
     });
+
+    // Get return URL from route parameters or default to '/products'
+    this.returnUrl = this.route.snapshot.queryParams['returnUrl'] || '/products';
   }
 
   onSubmit(): void {
@@ -284,6 +289,8 @@ export class LoginComponent {
       this.authService.login({ email, password }).subscribe({
         next: (response) => {
           this.isLoading = false;
+          console.log('Login response:', response); // Debug log
+          
           if (response.success) {
             this.messageService.add({
               severity: 'success',
@@ -291,9 +298,8 @@ export class LoginComponent {
               detail: 'Login successful!'
             });
             
-            setTimeout(() => {
-              this.router.navigate(['/products']);
-            }, 1000);
+            // Navigate immediately without delay for better UX
+            this.router.navigate([this.returnUrl]);
           } else {
             this.messageService.add({
               severity: 'error',
@@ -349,7 +355,7 @@ export class LoginComponent {
     });
     
     setTimeout(() => {
-      this.router.navigate(['/products']);
+      this.router.navigate([this.returnUrl]);
     }, 1000);
   }
 

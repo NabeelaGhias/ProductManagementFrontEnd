@@ -1,9 +1,11 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { MessageService, ConfirmationService } from 'primeng/api';
 import { Table } from 'primeng/table';
+import { Subject } from 'rxjs';
+import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 
 import { Product, ProductListRequest } from '../../../core/models/product.model';
 import { Category } from '../../../core/models/category.model';
@@ -30,7 +32,7 @@ import { DateFormatPipe } from '../../../core/pipes/date-format.pipe';
   templateUrl: './product-list.component.html',
   styleUrl: './product-list.component.scss'
 })
-export class ProductListComponent implements OnInit {
+export class ProductListComponent implements OnInit, OnDestroy {
   @ViewChild('dt') dt!: Table;
 
   products: Product[] = [];
@@ -50,6 +52,9 @@ export class ProductListComponent implements OnInit {
   sortBy = 'name';
   sortOrder: 'asc' | 'desc' = 'asc';
 
+  // Search debouncing
+  private searchSubject = new Subject<string>();
+
   constructor(
     private productService: ProductService,
     private categoryService: CategoryService,
@@ -61,6 +66,18 @@ export class ProductListComponent implements OnInit {
   ngOnInit(): void {
     this.loadProducts();
     this.loadCategories();
+    
+    // Setup debounced search
+    this.searchSubject.pipe(
+      debounceTime(300),
+      distinctUntilChanged()
+    ).subscribe(() => {
+      this.loadProducts(1);
+    });
+  }
+
+  ngOnDestroy(): void {
+    this.searchSubject.complete();
   }
 
   loadProducts(page: number = 1): void {
@@ -125,7 +142,7 @@ export class ProductListComponent implements OnInit {
   }
 
   onSearch(): void {
-    this.loadProducts(1);
+    this.searchSubject.next(this.searchTerm);
   }
 
   onCategoryChange(): void {
@@ -213,4 +230,6 @@ export class ProductListComponent implements OnInit {
   getAvailabilitySeverity(isAvailable: boolean): string {
     return isAvailable ? 'success' : 'danger';
   }
+
+
 }

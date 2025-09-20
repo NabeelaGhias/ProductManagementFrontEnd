@@ -19,31 +19,79 @@ export class AuthService {
     private http: HttpClient,
     private router: Router
   ) {
-    this.loadUserFromStorage();
+    this.initializeAuthState();
   }
 
-  private loadUserFromStorage(): void {
+  private initializeAuthState(): void {
     const token = this.getToken();
     const userJson = localStorage.getItem(this.USER_KEY);
     
     if (token && userJson) {
       try {
-        const user = JSON.parse(userJson);
-        this.currentUserSubject.next(user);
+        // Validate token before setting user
+        if (this.isTokenValid(token)) {
+          const user = JSON.parse(userJson);
+          this.currentUserSubject.next(user);
+        } else {
+          // Token is expired or invalid, clear storage
+          this.clearAuthData();
+        }
       } catch (error) {
-        this.logout();
+        console.error('Error parsing user data from storage:', error);
+        this.clearAuthData();
       }
+    } else {
+      // No token or user data, ensure clean state
+      this.clearAuthData();
     }
   }
 
-  login(credentials: LoginRequest): Observable<AuthResponse> {
-    return this.http.post<AuthResponse>(`${environment.apiUrl}/auth/login`, credentials)
+  private isTokenValid(token: string): boolean {
+    try {
+      const payload = JSON.parse(atob(token.split('.')[1]));
+      const exp = payload.exp * 1000;
+      
+      // Add 5 minute buffer to prevent edge cases
+      return Date.now() < (exp - 5 * 60 * 1000);
+    } catch (error) {
+      console.error('Error validating token:', error);
+      return false;
+    }
+  }
+
+  private clearAuthData(): void {
+    localStorage.removeItem(this.TOKEN_KEY);
+    localStorage.removeItem(this.USER_KEY);
+    this.currentUserSubject.next(null);
+  }
+
+  login(credentials: LoginRequest): Observable<any> {
+    return this.http.post<any>(`${environment.apiUrl}/auth/login`, credentials)
       .pipe(
         tap(response => {
+          console.log('AuthService - Login response:', response);
+          
           if (response.success && response.data) {
+            console.log('AuthService - Setting token:', response.data.token);
             this.setToken(response.data.token);
-            this.setUser(response.data.user);
-            this.currentUserSubject.next(response.data.user);
+            
+            // Transform backend response to frontend User model
+            const user: User = {
+              id: 1, // Default ID since backend doesn't provide it
+              firstName: response.data.fullName?.split(' ')[0] || 'User',
+              lastName: response.data.fullName?.split(' ').slice(1).join(' ') || '',
+              email: response.data.email,
+              createdDate: new Date().toISOString(),
+              isActive: true
+            };
+            
+            console.log('AuthService - Setting user:', user);
+            this.setUser(user);
+            this.currentUserSubject.next(user);
+            
+            console.log('AuthService - Authentication state updated');
+          } else {
+            console.error('AuthService - Login failed:', response);
           }
         })
       );
@@ -66,30 +114,33 @@ export class AuthService {
   }
 
   logout(): void {
-    localStorage.removeItem(this.TOKEN_KEY);
-    localStorage.removeItem(this.USER_KEY);
-    this.currentUserSubject.next(null);
+    this.clearAuthData();
     this.router.navigate(['/auth/login']);
   }
 
   isAuthenticated(): boolean {
     const token = this.getToken();
-    if (!token) return false;
+    const user = this.getCurrentUser();
     
-    try {
-      const payload = JSON.parse(atob(token.split('.')[1]));
-      const exp = payload.exp * 1000;
-      
-      if (Date.now() >= exp) {
-        this.logout();
-        return false;
-      }
-      
-      return true;
-    } catch (error) {
+    console.log('AuthService - isAuthenticated check:', { 
+      hasToken: !!token, 
+      hasUser: !!user,
+      tokenValid: token ? this.isTokenValid(token) : false
+    });
+    
+    if (!token || !user) {
+      console.log('AuthService - Not authenticated: missing token or user');
+      return false;
+    }
+    
+    if (!this.isTokenValid(token)) {
+      console.log('AuthService - Token invalid, logging out');
       this.logout();
       return false;
     }
+    
+    console.log('AuthService - User is authenticated');
+    return true;
   }
 
   getToken(): string | null {

@@ -76,13 +76,15 @@
   border-radius: 12px !important;
   backdrop-filter: blur(10px) !important;
   transition: all 0.3s ease !important;
-  height: 48px !important;
+  height: 54px !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  gap: 0.5rem !important;
+  gap: 0.75rem !important;
   font-size: 1rem !important;
   white-space: nowrap !important;
+  min-width: 160px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
 }
 
 :host ::ng-deep .add-btn:hover {
@@ -92,9 +94,43 @@
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2) !important;
 }
 
+:host ::ng-deep .add-btn:active {
+  transform: translateY(0) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
+}
+
 :host ::ng-deep .add-btn .p-button-icon {
-  font-size: 1rem !important;
+  font-size: 1.125rem !important;
   margin-right: 0 !important;
+}
+
+:host ::ng-deep .add-first-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  border: none !important;
+  color: white !important;
+  font-weight: 600 !important;
+  padding: 1rem 2rem !important;
+  border-radius: 12px !important;
+  transition: all 0.3s ease !important;
+  height: 54px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.75rem !important;
+  font-size: 1rem !important;
+  min-width: 200px !important;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3) !important;
+}
+
+:host ::ng-deep .add-first-btn:hover {
+  background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4) !important;
+}
+
+:host ::ng-deep .add-first-btn:active {
+  transform: translateY(0) !important;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3) !important;
 }
 
 /* Enhanced Filters */
@@ -109,7 +145,7 @@
 
 .filters-grid {
   display: grid;
-  grid-template-columns: 2fr 1fr auto;
+  grid-template-columns: 2fr 1fr;
   gap: 1.5rem;
   align-items: center;
 }
@@ -286,60 +322,6 @@
   font-style: italic !important;
 }
 
-.filter-actions {
-  display: flex;
-  gap: 0.75rem;
-  align-items: center;
-}
-
-:host ::ng-deep .search-btn {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
-  border: none !important;
-  border-radius: 12px !important;
-  padding: 0.875rem 1.5rem !important;
-  font-weight: 600 !important;
-  height: 52px !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 0.5rem !important;
-  font-size: 1rem !important;
-  white-space: nowrap !important;
-  color: white !important;
-  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.25) !important;
-  transition: all 0.3s ease !important;
-}
-
-:host ::ng-deep .search-btn:hover {
-  transform: translateY(-2px) !important;
-  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.35) !important;
-  background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%) !important;
-}
-
-:host ::ng-deep .clear-btn {
-  border: 2px solid #e2e8f0 !important;
-  border-radius: 12px !important;
-  padding: 0.875rem 1.5rem !important;
-  height: 52px !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 0.5rem !important;
-  font-size: 1rem !important;
-  white-space: nowrap !important;
-  background: white !important;
-  color: #64748b !important;
-  font-weight: 500 !important;
-  transition: all 0.3s ease !important;
-}
-
-:host ::ng-deep .clear-btn:hover {
-  border-color: #cbd5e0 !important;
-  color: #374151 !important;
-  background: #f9fafb !important;
-  transform: translateY(-1px) !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
-}
 
 
 /* Products Grid */
@@ -417,14 +399,42 @@
 
 :host ::ng-deep .overlay-btn {
   background: rgba(255, 255, 255, 0.2) !important;
-  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  border: 2px solid rgba(255, 255, 255, 0.3) !important;
   color: white !important;
   backdrop-filter: blur(10px) !important;
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: all 0.3s ease !important;
+  font-size: 1.125rem !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important;
 }
 
 :host ::ng-deep .overlay-btn:hover {
   background: rgba(255, 255, 255, 0.3) !important;
-  transform: scale(1.1) !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
+  transform: scale(1.1) translateY(-2px) !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3) !important;
+}
+
+:host ::ng-deep .overlay-btn:active {
+  transform: scale(1.05) translateY(0) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25) !important;
+}
+
+:host ::ng-deep .overlay-btn.p-button-danger {
+  background: rgba(239, 68, 68, 0.9) !important;
+  border-color: rgba(239, 68, 68, 0.7) !important;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4) !important;
+}
+
+:host ::ng-deep .overlay-btn.p-button-danger:hover {
+  background: rgba(220, 38, 38, 0.95) !important;
+  border-color: rgba(220, 38, 38, 0.8) !important;
+  box-shadow: 0 6px 16px rgba(239, 68, 68, 0.5) !important;
 }
 
 .product-info {
@@ -566,80 +576,150 @@
   font-weight: 600 !important;
 }
 
-/* Pagination */
+/* Enhanced Pagination */
 .pagination-container {
-  margin-top: 2rem;
-  padding-top: 2rem;
-  border-top: 1px solid #e2e8f0;
+  margin-top: 3rem;
+  padding: 2rem 0;
+  border-top: 2px solid #f1f5f9;
   display: flex;
   justify-content: center;
+  background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+  border-radius: 0 0 16px 16px;
 }
 
 :host ::ng-deep .p-paginator {
   background: transparent !important;
   border: none !important;
-  padding: 1rem 0 !important;
+  padding: 1.5rem 2rem !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  gap: 0.5rem !important;
+  gap: 0.75rem !important;
+  flex-wrap: wrap !important;
 }
 
 :host ::ng-deep .p-paginator .p-paginator-first,
 :host ::ng-deep .p-paginator .p-paginator-prev,
 :host ::ng-deep .p-paginator .p-paginator-next,
 :host ::ng-deep .p-paginator .p-paginator-last {
-  border-radius: 8px !important;
-  border: 1px solid #e2e8f0 !important;
+  border-radius: 12px !important;
+  border: 2px solid #e2e8f0 !important;
   background: white !important;
   color: #64748b !important;
-  width: 40px !important;
-  height: 40px !important;
+  width: 48px !important;
+  height: 48px !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
+  font-weight: 600 !important;
+  font-size: 1rem !important;
+  transition: all 0.3s ease !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06) !important;
 }
 
 :host ::ng-deep .p-paginator .p-paginator-pages {
   display: flex !important;
   align-items: center !important;
-  gap: 0.25rem !important;
+  gap: 0.5rem !important;
+  margin: 0 1rem !important;
 }
 
 :host ::ng-deep .p-paginator .p-paginator-pages .p-paginator-page {
-  border-radius: 8px !important;
+  border-radius: 12px !important;
   margin: 0 !important;
-  width: 40px !important;
-  height: 40px !important;
+  width: 48px !important;
+  height: 48px !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  border: 1px solid #e2e8f0 !important;
+  border: 2px solid #e2e8f0 !important;
   background: white !important;
   color: #64748b !important;
-  font-weight: 500 !important;
+  font-weight: 600 !important;
+  font-size: 1rem !important;
+  transition: all 0.3s ease !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06) !important;
 }
 
 :host ::ng-deep .p-paginator .p-paginator-pages .p-paginator-page.p-highlight {
-  background: #667eea !important;
-  border-color: #667eea !important;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  border-color: transparent !important;
   color: white !important;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3) !important;
+  transform: translateY(-2px) !important;
 }
 
-:host ::ng-deep .p-paginator .p-paginator-pages .p-paginator-page:hover,
+:host ::ng-deep .p-paginator .p-paginator-pages .p-paginator-page:hover:not(.p-highlight),
 :host ::ng-deep .p-paginator .p-paginator-first:hover,
 :host ::ng-deep .p-paginator .p-paginator-prev:hover,
 :host ::ng-deep .p-paginator .p-paginator-next:hover,
 :host ::ng-deep .p-paginator .p-paginator-last:hover {
   background: #f8fafc !important;
   border-color: #667eea !important;
-  transform: translateY(-1px) !important;
+  color: #667eea !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15) !important;
+}
+
+:host ::ng-deep .p-paginator .p-paginator-pages .p-paginator-page:active,
+:host ::ng-deep .p-paginator .p-paginator-first:active,
+:host ::ng-deep .p-paginator .p-paginator-prev:active,
+:host ::ng-deep .p-paginator .p-paginator-next:active,
+:host ::ng-deep .p-paginator .p-paginator-last:active {
+  transform: translateY(0) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
 }
 
 :host ::ng-deep .p-paginator .p-paginator-current {
+  color: #4a5568 !important;
+  font-weight: 600 !important;
+  font-size: 1rem !important;
+  margin: 0 1.5rem !important;
+  padding: 0.75rem 1.5rem !important;
+  background: white !important;
+  border-radius: 12px !important;
+  border: 2px solid #f1f5f9 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06) !important;
+}
+
+:host ::ng-deep .p-paginator .p-dropdown {
+  border-radius: 12px !important;
+  border: 2px solid #e2e8f0 !important;
+  background: white !important;
+  height: 48px !important;
+  min-width: 80px !important;
+  margin-left: 1rem !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06) !important;
+  transition: all 0.3s ease !important;
+}
+
+:host ::ng-deep .p-paginator .p-dropdown:hover {
+  border-color: #667eea !important;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15) !important;
+}
+
+:host ::ng-deep .p-paginator .p-dropdown .p-dropdown-label {
+  font-weight: 600 !important;
   color: #64748b !important;
-  font-weight: 500 !important;
-  margin: 0 1rem !important;
+  padding: 0.75rem 1rem !important;
+}
+
+:host ::ng-deep .p-paginator .p-dropdown .p-dropdown-trigger {
+  color: #64748b !important;
+  width: 2.5rem !important;
+}
+
+/* Disabled state */
+:host ::ng-deep .p-paginator .p-disabled {
+  opacity: 0.4 !important;
+  cursor: not-allowed !important;
+}
+
+:host ::ng-deep .p-paginator .p-disabled:hover {
+  transform: none !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06) !important;
+  border-color: #e2e8f0 !important;
+  background: white !important;
 }
 
 /* Loading */
@@ -685,14 +765,6 @@
     gap: 1rem;
   }
   
-  .filter-actions {
-    justify-content: stretch;
-    gap: 0.5rem;
-  }
-  
-  .filter-actions button {
-    flex: 1;
-  }
   
   .products-grid {
     grid-template-columns: 1fr;
